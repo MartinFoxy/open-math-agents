@@ -1,0 +1,27 @@
+name: Open upstream pull request
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch of this fork to submit
+        required: true
+      title:
+        description: Pull request title (the problem id)
+        required: true
+      body:
+        description: Pull request body
+        required: true
+permissions: {}
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ secrets.UPSTREAM_PR_TOKEN }}
+          BRANCH: ${{ inputs.branch }}
+          TITLE: ${{ inputs.title }}
+          BODY: ${{ inputs.body }}
+        run: |
+          gh pr create --repo lefttosolve2/open-math-agents --base main \
+            --head "MartinFoxy:${BRANCH}" --title "${TITLE}" --body "${BODY}"
